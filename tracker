@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# worktracker launcher. `tracker` opens the dashboard; see subcommands below.
+set -euo pipefail
+
+PROJECT="$HOME/Desktop/productivity/worktracker"
+SCRIPT_PATH="$PROJECT/tracker"
+PY="$PROJECT/.venv/bin/python3"
+PORT="$("$PY" -c 'from worktracker import config; print(config.load_config().dashboard_port)' 2>/dev/null || echo 5037)"
+LABEL="com.worktracker.agent"
+
+case "${1:-dashboard}" in
+  dashboard|"")
+    echo "Opening dashboard at http://127.0.0.1:$PORT  (Ctrl-C to stop the view; tracking keeps running)"
+    ( sleep 1; open "http://127.0.0.1:$PORT" >/dev/null 2>&1 || true ) &
+    cd "$PROJECT" && exec "$PY" run_dashboard.py
+    ;;
+  menubar)
+    cd "$PROJECT" && exec "$PY" -m worktracker.menubar
+    ;;
+  status)
+    if launchctl list | grep -q "$LABEL"; then echo "tracker: running"; else echo "tracker: NOT running (run: $PROJECT/setup.sh)"; fi
+    "$PY" -c "from worktracker import db, aggregate; import datetime; c=db.connect(); d=datetime.date.today().isoformat(); s=aggregate.work_seconds_for(c,d); print(f'work today: {s//3600}h {s%3600//60}m')" 2>/dev/null || true
+    ;;
+  rules)
+    shift; cd "$PROJECT" && exec "$PY" -m worktracker.categorize.rules_cli "$@"
+    ;;
+  install)
+    case "${SHELL##*/}" in bash) RC="$HOME/.bash_profile";; *) RC="$HOME/.zshrc";; esac
+    touch "$RC"
+    if grep -q 'alias tracker=' "$RC"; then
+      echo "alias already present in $RC"
+    else
+      printf "\n# worktracker launcher\nalias tracker='%s'\n" "$SCRIPT_PATH" >> "$RC"
+      echo "added: alias tracker -> $SCRIPT_PATH  (in $RC)"
+    fi
+    echo "open a new Terminal window, then just type:  tracker"
+    ;;
+  *)
+    echo "usage: tracker [dashboard|menubar|status|rules ...|install]"
+    ;;
+esac

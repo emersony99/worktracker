@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Unique launchd job identifier; also the .plist filename stem. -->
+	<key>Label</key>
+	<string>com.worktracker.agent</string>
+
+	<!-- Run the tracker daemon: `python3 -m worktracker.daemon`.
+	     Uses /usr/bin/env so the user's active python3 (incl. a venv on PATH)
+	     is resolved at launch. -->
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/env</string>
+		<string>python3</string>
+		<string>-m</string>
+		<string>worktracker.daemon</string>
+	</array>
+
+	<!-- Start automatically at login / when the agent is bootstrapped. -->
+	<key>RunAtLoad</key>
+	<true/>
+
+	<!-- Keep the daemon alive, but only relaunch on a non-clean exit so a
+	     deliberate quit (exit 0) stays down. Combined with ThrottleInterval
+	     this prevents a crash-loop from hammering the CPU. -->
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+
+	<!-- Minimum seconds between (re)launches; throttles restart storms. -->
+	<key>ThrottleInterval</key>
+	<integer>30</integer>
+
+	<!-- Background QoS: schedule at low priority, never take foreground
+	     CPU/GPU time from interactive apps. -->
+	<key>ProcessType</key>
+	<string>Background</string>
+
+	<!-- Issue disk I/O at a low priority so tracking never competes with
+	     user-facing work. -->
+	<key>LowPriorityIO</key>
+	<true/>
+
+	<!-- Niceness: deprioritize relative to interactive processes. -->
+	<key>Nice</key>
+	<integer>5</integer>
+
+	<!-- stdout / stderr go under ~/.worktracker/. launchd expands ~ for
+	     a gui/<uid> LaunchAgent to the logged-in user's home directory. -->
+	<key>StandardOutPath</key>
+	<string>~/.worktracker/agent.out.log</string>
+	<key>StandardErrorPath</key>
+	<string>~/.worktracker/agent.err.log</string>
+</dict>
+</plist>
