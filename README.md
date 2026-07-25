@@ -10,17 +10,16 @@
   <img alt="dependencies: 1" src="https://img.shields.io/badge/runtime%20deps-flask%20only-lightgrey">
 </p>
 
-<!-- DEMO — collapsed by default so the GIF doesn't autoplay on first load.
-     Expand to reveal it; full demo at emersonzyu.ca/hourly. -->
-<div align="center">
-<details>
-<summary><b>Click to view the demo</b></summary>
-<br>
-<a href="https://emersonzyu.ca/hourly" title="Watch the full demo"><img src="docs/hourly-demo.gif" alt="hourly — demo" width="600"></a>
-</details>
-<br>
-<b><a href="https://emersonzyu.ca/hourly">emersonzyu.ca/hourly</a></b>
-</div>
+<!-- DEMO — the dimmed teaser and CTA are baked into the GIF so they render
+     consistently on GitHub. The whole image opens the full interactive demo. -->
+<p align="center">
+  <a href="https://emersonzyu.ca/hourly" title="Watch the full hourly demo">
+    <img src="docs/hourly-demo.gif" alt="hourly demo teaser — click to view the demo" width="600">
+  </a>
+</p>
+<p align="center">
+  <b><a href="https://emersonzyu.ca/hourly">Watch the full interactive demo →</a></b>
+</p>
 
 A private, low-power macOS work tracker — automatic, metadata-only, local-only.
 It runs quietly in the background, records which app/site is in focus, and shows
@@ -69,11 +68,12 @@ starts tracking at login:
 **Or as a package:**
 
 ```bash
-pip install hourly[mac]             # omit [mac] on Linux/CI: dashboard + tests only
-tracker init                        # the CLI command is `tracker`
+python3 -m pip install "hourly[mac] @ git+https://github.com/emersony99/hourly.git"
+tracker init
 ```
 
-Both give you the `tracker` command. First run prompts for **Accessibility**
+On Linux/CI, omit `[mac]` to install the dashboard and testable core only.
+Both methods give you the `tracker` command. First run prompts for **Accessibility**
 (window titles) and **Automation** (browser URL) in System Settings → Privacy &
 Security; app + category time works without either.
 
