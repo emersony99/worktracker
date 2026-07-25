@@ -141,7 +141,7 @@ def test_index_renders_200(client):
     assert resp.status_code == 200
     body = resp.get_data(as_text=True)
     # The redesigned template: day ribbon + week view, no chart library.
-    assert "<title>Worktracker</title>" in body
+    assert "<title>hourly</title>" in body
     assert 'id="day-ribbon"' in body
     assert 'id="view-week"' in body
 

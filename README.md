@@ -89,7 +89,7 @@ tracker status                # today's totals and setup state
 ## Onboarding: teach it your tools in one round trip
 
 The shipped keyword lists don't know your stack, so a new install classifies a
-lot of time as "Miscellaneous". Rather than making you write rules, worktracker
+lot of time as "Miscellaneous". Rather than making you write rules, hourly
 hands you a prompt describing your own activity, you paste it into whatever LLM
 you already use, and you paste the answer back:
 

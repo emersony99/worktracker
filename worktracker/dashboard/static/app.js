@@ -1,4 +1,4 @@
-// Worktracker dashboard. Plain fetch against the Flask JSON API; hand-drawn
+// hourly dashboard. Plain fetch against the Flask JSON API; hand-drawn
 // SVG ribbon + CSS bars + a day×hour heatmap. No chart library.
 // The one idea: activity is coloured by the hour of day it happened.
 
