@@ -14,7 +14,7 @@
      Expand to reveal it; full demo at emersonzyu.ca/hourly. -->
 <div align="center">
 <details>
-<summary><b>▶&nbsp; Click to view the demo</b></summary>
+<summary><b>Click to view the demo</b></summary>
 <br>
 <a href="https://emersonzyu.ca/hourly" title="Watch the full demo"><img src="docs/hourly-demo.gif" alt="hourly — demo" width="600"></a>
 </details>
