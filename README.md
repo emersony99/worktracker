@@ -10,17 +10,17 @@
   <img alt="dependencies: 1" src="https://img.shields.io/badge/runtime%20deps-flask%20only-lightgrey">
 </p>
 
-<!-- DEMO — this GIF autoplays inline on the GitHub repo page. Click through to
-     the demo at emersonzyu.ca/hourly. -->
-<p align="center">
-  <a href="https://emersonzyu.ca/hourly" title="Watch the demo">
-    <img src="docs/hourly-demo.gif" alt="hourly — demo" width="600">
-  </a>
-</p>
-
-<p align="center">
-  <b><a href="https://emersonzyu.ca/hourly">▶&nbsp; emersonzyu.ca/hourly</a></b>
-</p>
+<!-- DEMO — collapsed by default so the GIF doesn't autoplay on first load.
+     Expand to reveal it; full demo at emersonzyu.ca/hourly. -->
+<div align="center">
+<details>
+<summary><b>▶&nbsp; Click to view the demo</b></summary>
+<br>
+<a href="https://emersonzyu.ca/hourly" title="Watch the full demo"><img src="docs/hourly-demo.gif" alt="hourly — demo" width="600"></a>
+</details>
+<br>
+<b><a href="https://emersonzyu.ca/hourly">emersonzyu.ca/hourly</a></b>
+</div>
 
 A private, low-power macOS work tracker — automatic, metadata-only, local-only.
 It runs quietly in the background, records which app/site is in focus, and shows
