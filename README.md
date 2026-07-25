@@ -10,16 +10,21 @@
   <img alt="dependencies: 1" src="https://img.shields.io/badge/runtime%20deps-flask%20only-lightgrey">
 </p>
 
-<!-- DEMO — click the banner to watch the walkthrough -->
+<!-- DEMO — GitHub renders this MP4 as an inline player -->
 <p align="center">
-  <a href="https://emersonzyu.ca/hourly">
-    <img src="docs/demo-banner.svg" alt="▶ Watch the hourly demo" width="820">
-  </a>
+  <video src="https://github.com/emersony99/hourly/raw/main/docs/hourly-demovid.mp4"
+         controls muted playsinline width="540">
+    Your browser can't play this video —
+    <a href="https://emersonzyu.ca/hourly">watch it at emersonzyu.ca/hourly</a>.
+  </video>
 </p>
 
 <p align="center">
-  <b><a href="https://emersonzyu.ca/hourly">▶&nbsp; Watch the demo &nbsp;→&nbsp; emersonzyu.ca/hourly</a></b>
+  <b><a href="https://emersonzyu.ca/hourly">▶&nbsp; Watch the 30-second demo &nbsp;→&nbsp; emersonzyu.ca/hourly</a></b>
 </p>
+
+> **Note:** if the player above doesn't appear (some Markdown viewers strip
+> `<video>`), the [demo link](https://emersonzyu.ca/hourly) always works.
 
 A private, low-power macOS work tracker — automatic, metadata-only, local-only.
 It runs quietly in the background, records which app/site is in focus, and shows
