@@ -1,4 +1,6 @@
-# worktracker
+# hourly
+
+**Track your work by the hour — and bill it with proof.**
 
 <p>
   <img alt="platform: macOS" src="https://img.shields.io/badge/platform-macOS-black">
@@ -6,6 +8,17 @@
   <img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-green">
   <img alt="tests: 266 passing" src="https://img.shields.io/badge/tests-266%20passing-brightgreen">
   <img alt="dependencies: 1" src="https://img.shields.io/badge/runtime%20deps-flask%20only-lightgrey">
+</p>
+
+<!-- DEMO — click the banner to watch the walkthrough -->
+<p align="center">
+  <a href="https://emersonzyu.ca/hourly">
+    <img src="docs/demo-banner.svg" alt="▶ Watch the hourly demo" width="820">
+  </a>
+</p>
+
+<p align="center">
+  <b><a href="https://emersonzyu.ca/hourly">▶&nbsp; Watch the demo &nbsp;→&nbsp; emersonzyu.ca/hourly</a></b>
 </p>
 
 A private, low-power macOS work tracker — automatic, metadata-only, local-only.
@@ -55,8 +68,8 @@ starts tracking at login:
 **Or as a package:**
 
 ```bash
-pip install worktracker[mac]        # omit [mac] on Linux/CI: dashboard + tests only
-tracker init
+pip install hourly[mac]             # omit [mac] on Linux/CI: dashboard + tests only
+tracker init                        # the CLI command is `tracker`
 ```
 
 Both give you the `tracker` command. First run prompts for **Accessibility**

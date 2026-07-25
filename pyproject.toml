@@ -3,9 +3,12 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "worktracker"
+# Distribution name is "hourly" (the product/repo brand); the import package
+# is still `worktracker` (renaming the module is a large refactor, and a
+# distribution name differing from the import name is standard — cf. pillow/PIL).
+name = "hourly"
 version = "0.2.0"
-description = "A private, local-only work tracker for macOS — app/website time, categories, and an on-device productivity classifier."
+description = "Track your work by the hour and bill it with proof — a private, on-device macOS time tracker with app/website categories, a productivity classifier, and invoice export."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -37,6 +40,11 @@ mac = [
     "rumps>=0.4.0",
 ]
 dev = ["pytest>=8.0", "build>=1.0"]
+
+[project.urls]
+Homepage = "https://github.com/emersony99/hourly"
+Demo = "https://emersonzyu.ca/hourly"
+Issues = "https://github.com/emersony99/hourly/issues"
 
 [project.scripts]
 tracker = "worktracker.cli:main"
