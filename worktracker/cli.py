@@ -63,6 +63,11 @@ def _cmd_menubar(args) -> int:
     return menubar.main()
 
 
+def _cmd_app(args) -> int:
+    from . import appshell
+    return appshell.main()
+
+
 def _cmd_status(args) -> int:
     from . import aggregate
     from .classify import detector
@@ -273,6 +278,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("init", help="create and seed the database")
     sub.add_parser("start", help="run the collector in the foreground")
+    sub.add_parser("app", help="open the dashboard in a native macOS window")
     sub.add_parser("menubar", help="run the menu-bar app (macOS)")
     sub.add_parser("status", help="show today's totals and setup state")
     sub.add_parser("train", help="retrain the on-device classifier now")
@@ -325,7 +331,8 @@ def _build_parser() -> argparse.ArgumentParser:
 
 _ONBOARD = {"prompt": _cmd_onboard_prompt, "apply": _cmd_onboard_apply}
 _COMMANDS = {
-    "init": _cmd_init, "start": _cmd_start, "dashboard": _cmd_dashboard,
+    "init": _cmd_init, "start": _cmd_start, "app": _cmd_app,
+    "dashboard": _cmd_dashboard,
     "menubar": _cmd_menubar, "status": _cmd_status, "train": _cmd_train,
     "bill": _cmd_bill,
     "export": _cmd_export, "wipe": _cmd_wipe, "rules": _cmd_rules,

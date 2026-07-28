@@ -128,7 +128,7 @@ function renderDonut(svg, legendEl, cats, productivePct) {
     return `<circle data-cat="${esc(c.name)}" cx="${cx}" cy="${cy}" r="${R}" ` +
       `fill="none" stroke="${c.color}" stroke-width="${SW}" ` +
       `stroke-dasharray="${len} ${C}" transform="rotate(${rot} ${cx} ${cy})" ` +
-      `style="stroke-dashoffset:${len};transition-delay:${i * 85}ms"/>`;
+      `style="stroke-dashoffset:${len};transition-delay:${i * 40}ms"/>`;
   }).join('');
   svg.innerHTML =
     `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--hair)" stroke-width="${SW}"/>` +
@@ -201,24 +201,34 @@ async function renderDay(date) {
       ` &nbsp;&middot;&nbsp; ${fmtDur(s.idle_sec)} away`
     : 'nothing tracked yet';
 
-  // ribbon
-  const W = 1440, H = 46, band = 38, y = 4;
-  let svg = '';
-  for (let h = 0; h <= 24; h += 3) {
-    svg += `<line x1="${h * 60}" y1="0" x2="${h * 60}" y2="${H}" stroke="#20262E" stroke-width="1"/>`;
-  }
+  // ribbon — one sliver per minute tinted by category, coalesced into runs so
+  // the day reads as a single unbroken band; the live edge marks now
+  const W = 1440, H = 84, band = 48, y = 14;
+  const catColor = {};
+  for (const c of data.categories) catColor[c.name] = c.color;
+  const mins = new Array(W).fill(null);
   for (const seg of segs) {
-    const x = seg.start_min, w = Math.max(1.1, seg.end_min - seg.start_min);
-    if (seg.is_idle) {
-      svg += `<rect x="${x}" y="${y + band - 3}" width="${w}" height="3" fill="#2E353F"/>`;
-    } else {
-      const [r, g, b] = hourColor(seg.start_min / 60);
-      svg += `<rect x="${x}" y="${y}" width="${w}" height="${band}" fill="rgb(${r},${g},${b})" rx="1"/>`;
-    }
+    const a = Math.max(0, Math.floor(seg.start_min));
+    const b = Math.min(W, Math.ceil(seg.end_min));
+    for (let m = a; m < b; m++)
+      mins[m] = seg.is_idle ? 'idle' : (catColor[seg.category] || 'var(--dim)');
+  }
+  let svg = `<rect x="0" y="${y}" width="${W}" height="${band}" rx="2" fill="var(--ribbon-track)"/>`;
+  let m = 0;
+  while (m < W) {
+    const c = mins[m];
+    let n = m + 1;
+    while (n < W && mins[n] === c) n++;
+    if (c === 'idle')
+      svg += `<rect x="${m}" y="${y + band + 6}" width="${n - m + 0.4}" height="3" fill="var(--ribbon-idle)"/>`;
+    else if (c)
+      svg += `<rect x="${m}" y="${y}" width="${n - m + 0.4}" height="${band}" fill="${c}"/>`;
+    m = n;
   }
   if (isToday) {
     const now = new Date(), nm = now.getHours() * 60 + now.getMinutes();
-    svg += `<line x1="${nm}" y1="0" x2="${nm}" y2="${H}" stroke="#E7E9ED" stroke-width="1" opacity="0.5"/>`;
+    svg += `<rect x="${nm - 2.5}" y="4" width="5" height="${H - 8}" fill="var(--accent)" opacity="0.16"/>` +
+      `<rect x="${nm - 0.6}" y="4" width="1.2" height="${H - 8}" fill="var(--accent)"/>`;
   }
   $('day-ribbon').innerHTML = svg;
 
@@ -283,9 +293,11 @@ async function renderWeek() {
     `&nbsp;&middot;&nbsp; avg ${fmtDur(data.avg_active_sec)}/day`;
   $('w-goal').textContent = `${data.days_hit_goal}/7 over ${data.goal_hours}h`;
 
-  // heatmap: rows = days, cols = 24 hours. One cohesive accent, intensity by
-  // alpha — the grid position already says *when*, so colour just says *how much*.
-  const ACC = '139,126,200';   // soft violet, resonates with Focus + Claude
+  // heatmap: rows = days, cols = 24 hours. Near-monochrome, intensity by
+  // opacity — the grid position already says *when*, so fill just says
+  // *how much*. The ink comes from the active color scheme (--heat-rgb).
+  const ACC = getComputedStyle(document.documentElement)
+    .getPropertyValue('--heat-rgb').trim() || '139,126,200';
   let maxCell = 0;
   for (const d of days) for (const v of d.by_hour) if (v > maxCell) maxCell = v;
   let html = '';
@@ -294,9 +306,8 @@ async function renderWeek() {
       'en-US', { weekday: 'short' }))} ${parseDate(d.date).getDate()}</div>`;
     for (let h = 0; h < 24; h++) {
       const v = d.by_hour[h];
-      const a = v > 0 && maxCell ? 0.12 + 0.88 * (v / maxCell) : 0;
-      const bg = a ? `background:rgba(${ACC},${a})` : '';
-      html += `<div class="cell" style="${bg}" title="${esc(d.date)} ${String(h).padStart(2, '0')}:00 · ${fmtDur(v)}"></div>`;
+      const a = v > 0 && maxCell ? 0.14 + 0.86 * (v / maxCell) : 0;
+      html += `<div class="cell${a ? ' on' : ''}"${a ? ` style="opacity:${a.toFixed(2)}"` : ''} title="${esc(d.date)} ${String(h).padStart(2, '0')}:00 · ${fmtDur(v)}"></div>`;
     }
   }
   $('w-heat').innerHTML = html;
@@ -314,7 +325,7 @@ async function renderWeek() {
   // daily bars, coloured by that day's dominant hour
   const maxDay = Math.max(...days.map((d) => d.active_sec), 1);
   $('week-bars').innerHTML = days.map((d) => {
-    const color = d.active_sec > 0 ? `rgb(${ACC})` : 'var(--dim)';
+    const color = d.active_sec > 0 ? `rgba(${ACC},0.9)` : 'var(--dim)';
     return `<div class="wbar" data-pct="${Math.max(2, d.active_sec / maxDay * 100)}" ` +
       `style="height:2px;background:${color}"></div>`;
   }).join('');

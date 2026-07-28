@@ -37,6 +37,7 @@ Module contracts are documented in `INTERFACES.md`.
 
 | | |
 |---|---|
+| 🖥️ **A real Mac app** | `tracker app`, or build a double-clickable `hourly.app`. Native chromeless window, no browser tab, no localhost URL to remember. |
 | 📊 **Automatic tracking** | Event-driven capture of the foreground app, window title, and browser domain. No timers to start, no buttons to press. |
 | 🗂️ **Categories** | Time bucketed into Coding / Comms / Focus / Meetings / Design / Browsing / Distraction, with work vs. non-work totals. |
 | 🤖 **On-device classifier** | A ≈100 KB logistic model (pure stdlib) learns from your labelled history and generalizes to sites no rule mentions — retrains daily, never guesses when unsure. |
@@ -82,9 +83,39 @@ Security; app + category time works without either.
 ```bash
 tracker init                  # create and seed the database
 tracker start                 # run the collector (or ./launchd/install.sh for login start)
-tracker dashboard             # http://127.0.0.1:5037
+tracker app                   # open the dashboard in a native macOS window
+tracker dashboard             # or serve it to a browser at http://127.0.0.1:5037
 tracker status                # today's totals and setup state
 ```
+
+## Desktop app
+
+`tracker app` runs the same dashboard in a real macOS window — no browser, no
+URL to type. The title bar is hidden and the traffic lights sit directly over
+the page. It serves on `127.0.0.1` exactly as before; the window is a WKWebView
+pointed at it, and links to anywhere else open in your default browser.
+
+To get a double-clickable `hourly.app`:
+
+```bash
+./build_app.sh                # -> dist/hourly.app
+open dist/hourly.app
+```
+
+The bundle is a plain directory with an `Info.plist` and a launcher script —
+no py2app, no PyInstaller, no new build tooling. It runs the Python in your
+project's `.venv`, so keep the project around; you can move `hourly.app` itself
+anywhere, including `/Applications`.
+
+> **If the app dies instantly on launch**, check `open --stderr /tmp/h.log
+> dist/hourly.app` for `Operation not permitted` reading `.venv/pyvenv.cfg`.
+> That is macOS TCC, not a bug: a bundle whose project lives in `~/Desktop`,
+> `~/Documents` or `~/Downloads` is denied access to those protected folders and
+> is killed before it starts. Launching from a terminal hides this completely,
+> because the app inherits the terminal's permission. **Move the project
+> somewhere unprotected** (`~/hourly`, `~/src/hourly`) and rebuild. Granting the
+> app Files and Folders access in System Settings → Privacy & Security can also
+> work, but is unreliable for an ad-hoc-signed bundle.
 
 ## Onboarding: teach it your tools in one round trip
 
